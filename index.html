@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2F2F7" />
+  <title>Admin | Svoz 22.12.2026</title>
+  <style>
+    :root {
+      --bg-base: #F2F2F7;
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 10px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --text-primary: #111827;
+      --text-secondary: #5B6475;
+      --text-tertiary: #8E95A5;
+
+      --ios-blue: #007AFF;
+      --ios-blue-dark: #0062CC;
+      --ios-blue-tint: rgba(0, 122, 255, 0.11);
+      --ios-blue-border: rgba(0, 122, 255, 0.28);
+
+      --ios-green: #24B450;
+      --ios-green-dark: #1B9340;
+      --ios-green-tint: rgba(36, 180, 80, 0.12);
+      --ios-green-border: rgba(36, 180, 80, 0.30);
+
+      --ios-red: #FF3B30;
+      --ios-red-dark: #D92B22;
+      --ios-red-tint: rgba(255, 59, 48, 0.11);
+      --ios-red-border: rgba(255, 59, 48, 0.28);
+
+      --ios-orange: #FF9500;
+      --ios-indigo: #5856D6;
+
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(0, 122, 255, 0.14) 0px, transparent 48%),
+        radial-gradient(at 92% 12%, rgba(88, 86, 214, 0.10) 0px, transparent 44%),
+        radial-gradient(at 50% 100%, rgba(52, 199, 89, 0.08) 0px, transparent 52%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+    }
+
+    /* Loading Screen */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: rgba(242, 242, 247, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 900;
+      transition: opacity 0.35s var(--spring), visibility 0.35s;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ios-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(0, 122, 255, 0.18);
+      border-top-color: var(--ios-blue);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Header */
+    .hero-header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 22px 20px;
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.6rem, 5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(36, 180, 80, 0.12);
+      color: var(--ios-green-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ios-green);
+      box-shadow: 0 0 0 0 rgba(36, 180, 80, 0.55);
+      animation: pulse-dot 1.8s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(36, 180, 80, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(36, 180, 80, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(36, 180, 80, 0); }
+    }
+
+    .hero-subtitle {
+      margin: 8px 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ios-blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-subtitle.delivery-mode-sub {
+      color: var(--ios-green-dark);
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 4px 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.72);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* Cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .shipment-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring);
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg);
+    }
+
+    /* Status Tints in Admin Open Mode */
+    .shipment-card.status-pending {
+      background: linear-gradient(180deg, rgba(235, 245, 255, 0.90) 0%, rgba(255, 255, 255, 0.86) 100%);
+      border-color: var(--ios-blue-border);
+    }
+
+    .shipment-card.status-cancelled {
+      background: linear-gradient(180deg, rgba(255, 237, 236, 0.92) 0%, rgba(255, 255, 255, 0.88) 100%);
+      border-color: var(--ios-red-border);
+    }
+
+    .shipment-card.status-ready {
+      background: linear-gradient(180deg, rgba(232, 252, 239, 0.92) 0%, rgba(255, 255, 255, 0.88) 100%);
+      border-color: var(--ios-green-border);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .status-strip.blue {
+      background: linear-gradient(135deg, #0A84FF 0%, #0066D6 100%);
+    }
+
+    .status-strip.red {
+      background: linear-gradient(135deg, #FF453A 0%, #D92B22 100%);
+    }
+
+    .status-strip.green {
+      background: linear-gradient(135deg, #30D158 0%, #1F9D45 100%);
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+    }
+
+    .shipment-name {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .info-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--text-secondary);
+    }
+
+    .info-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    @media (max-width: 410px) {
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ios-btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform 0.16s var(--spring), filter 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      user-select: none;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .ios-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ios-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #1A8CFF 0%, #007AFF 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.28);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #FF5147 0%, #FF3B30 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 59, 48, 0.25);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #32D25B 0%, #24B450 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(36, 180, 80, 0.26);
+    }
+
+    .btn-indigo {
+      background: linear-gradient(180deg, #6E6CE8 0%, #5856D6 100%);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(88, 86, 214, 0.30);
+    }
+
+    .btn-neutral {
+      background: rgba(120, 120, 128, 0.14);
+      color: var(--text-primary);
+    }
+
+    .btn-dark {
+      background: linear-gradient(180deg, #2C2C2E 0%, #1C1C1E 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-full {
+      width: 100%;
+      min-height: 52px;
+      font-size: 0.98rem;
+      border-radius: 17px;
+      padding: 13px 18px;
+    }
+
+    .footer-action-wrap {
+      margin-top: 24px;
+    }
+
+    /* Delivery Mode Specific Styles */
+    .courier-banner-wrap {
+      margin-bottom: 18px;
+    }
+
+    .courier-departed-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(36, 180, 80, 0.16), rgba(255, 255, 255, 0.82));
+      border: 1.5px solid var(--ios-green-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .courier-departed-title {
+      font-weight: 750;
+      font-size: 0.96rem;
+      color: #146C2E;
+    }
+
+    .courier-departed-time {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pin-hero {
+      margin: 14px 0 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #111827 0%, #1E293B 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      transition: transform 0.15s var(--spring);
+    }
+
+    .pin-hero:active {
+      transform: scale(0.98);
+    }
+
+    .pin-hero-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 4px;
+    }
+
+    .pin-hero-value {
+      font-size: clamp(1.55rem, 6vw, 2.1rem);
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: #5EEAD4;
+      word-break: break-all;
+    }
+
+    .pin-copy-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.88);
+      flex-shrink: 0;
+    }
+
+    .step-progress-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 650;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(36, 180, 80, 0.13);
+      color: #146C2E;
+    }
+
+    /* Accordion for Completed Delivery Cards */
+    .shipment-card.delivery-completed {
+      background: linear-gradient(180deg, rgba(240, 253, 244, 0.90) 0%, rgba(255, 255, 255, 0.86) 100%);
+      border-color: var(--ios-green-border);
+    }
+
+    .accordion-header {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .accordion-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .check-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34C759 0%, #24B450 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(36, 180, 80, 0.30);
+    }
+
+    .accordion-title {
+      font-size: 0.98rem;
+      font-weight: 750;
+      color: var(--text-primary);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .accordion-chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.3s var(--spring);
+    }
+
+    .shipment-card.is-expanded .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--spring);
+    }
+
+    .shipment-card.is-expanded .accordion-body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-content-pad {
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      padding-top: 14px;
+    }
+
+    .done-banner {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #24B450 0%, #15803D 100%);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(21, 128, 61, 0.28);
+    }
+
+    .done-banner-title {
+      font-size: 1.45rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .done-banner-sub {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    /* Full-Page Edit View */
+    .edit-view {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: var(--bg-base);
+      background-image:
+        radial-gradient(at 15% 0%, rgba(0, 122, 255, 0.14) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(88, 86, 214, 0.08) 0px, transparent 45%);
+      overflow-y: auto;
+      transform: translateY(100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.36s var(--spring), opacity 0.25s ease, visibility 0.36s;
+    }
+
+    .edit-view.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .edit-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: max(22px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+    }
+
+    .edit-card {
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .edit-title {
+      margin: 0 0 20px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+
+    .ios-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.92);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ios-input:focus {
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.16);
+    }
+
+    .validation-error {
+      display: none;
+      margin: 14px 0 4px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 59, 48, 0.11);
+      color: var(--ios-red-dark);
+      font-weight: 800;
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    .validation-error.visible {
+      display: block;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .edit-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Overlay Modals (Apple iOS 27 Glass Alert) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+      text-align: center;
+      transform: scale(0.92) translateY(10px);
+      transition: transform 0.3s var(--spring);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-icon.warn {
+      background: rgba(255, 149, 0, 0.14);
+      color: #D97706;
+    }
+
+    .modal-icon.danger {
+      background: rgba(255, 59, 48, 0.14);
+      color: var(--ios-red);
+    }
+
+    .modal-icon.info {
+      background: rgba(0, 122, 255, 0.13);
+      color: var(--ios-blue);
+    }
+
+    .modal-icon.success {
+      background: rgba(36, 180, 80, 0.14);
+      color: var(--ios-green);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-text {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .modal-input-wrap {
+      margin-bottom: 18px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-buttons.row-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(28, 28, 30, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 650;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 950;
+      transition: opacity 0.22s ease, transform 0.25s var(--spring);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="ios-spinner"></div>
+    <div style="font-weight: 700; color: var(--text-secondary);">Načítání dat z databáze…</div>
+  </div>
+
+  <!-- Main App Container -->
+  <main id="app" class="app-shell" style="display:none;"></main>
+
+  <!-- Full-Page Edit View -->
+  <section id="editView" class="edit-view" aria-hidden="true">
+    <div class="edit-container">
+      <div class="edit-card">
+        <h2 class="edit-title">Upravit informace k zásilce</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="editName">Název zásilky</label>
+          <input id="editName" class="ios-input" type="text" autocomplete="off" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editCustomer">Jméno</label>
+          <input id="editCustomer" class="ios-input" type="text" autocomplete="off" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editPhone">Telefon</label>
+          <input id="editPhone" class="ios-input" type="text" autocomplete="off" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editPickup">Výdejní místo</label>
+          <input id="editPickup" class="ios-input" type="text" autocomplete="off" />
+        </div>
+
+        <div id="editError" class="validation-error">Nesmí být prázdné žádné pole!</div>
+
+        <div class="edit-actions">
+          <button id="editCancelBtn" type="button" class="ios-btn btn-neutral">Zrušit</button>
+          <button id="editSaveBtn" type="button" class="ios-btn btn-blue">Uložit změny</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Generic Glass Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modalDialog" class="modal-dialog"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, get, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCzJdco8WgJbkrcTUaM52jS_k1xObGUqxc",
+      authDomain: "svoz2212.firebaseapp.com",
+      databaseURL: "https://svoz2212-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "svoz2212",
+      storageBucket: "svoz2212.firebasestorage.app",
+      messagingSenderId: "516782759826",
+      appId: "1:516782759826:web:709872b0a9785ec8d3eb4b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const rootRef = ref(db);
+
+    // Initial seed data (written ONLY if database is completely empty)
+    const INITIAL_DATABASE = {
+      meta: {
+        routeClosed: false,
+        routeClosedAt: null,
+        courierDeparted: false,
+        courierDepartedAt: null,
+        deliveryDispatched: false,
+        deliveryDispatchedAt: null,
+        deliveryMethodText: null
+      },
+      shipments: {
+        s1: {
+          id: "s1",
+          adminOrder: 1,
+          deliveryOrder: 2,
+          userOrder: 1,
+          name: "Datart: Předvánoční - HDMI kabely + myš Genius",
+          customerName: "Pavel Datel",
+          phone: "739 124 428",
+          pickupPoint: "Prodejna Datart - Olomouc OC Galerie Šantovka",
+          status: "pending",
+          pin: "",
+          stepIndex: 0,
+          deliveryDone: false
+        },
+        s2: {
+          id: "s2",
+          adminOrder: 2,
+          deliveryOrder: 1,
+          userOrder: 2,
+          name: "Alza: Vánoční napájecí kabely (2)",
+          customerName: "Stanislav Rusovský",
+          phone: "739967004",
+          pickupPoint: "A BOX Olomouc Šmeralova (Kolej B. Václavka)",
+          status: "pending",
+          pin: "",
+          stepIndex: 0,
+          deliveryDone: false
+        },
+        s3: {
+          id: "s3",
+          adminOrder: 3,
+          deliveryOrder: 6,
+          userOrder: 3,
+          name: "DATART: Napájecí kabely (5)",
+          customerName: "Vladimír Tuček",
+          phone: "720 116 015",
+          pickupPoint: "Z-BOX Olomouc, Víděňská",
+          status: "pending",
+          pin: "",
+          stepIndex: 0,
+          deliveryDone: false
+        },
+        s4: {
+          id: "s4",
+          adminOrder: 4,
+          deliveryOrder: 5,
+          userOrder: 4,
+          name: "Napájecí kabely (dané 2)",
+          customerName: "Stanislav Rusovský",
+          phone: "739967004",
+          pickupPoint: "A BOX Olomouc Galerie Šantovka",
+          status: "pending",
+          pin: "",
+          stepIndex: 0,
+          deliveryDone: false
+        },
+        s5: {
+          id: "s5",
+          adminOrder: 5,
+          deliveryOrder: 4,
+          userOrder: 5,
+          name: "Datart: Jeden napájecí kabel",
+          customerName: "Vladimír Tuček",
+          phone: "720 116 015",
+          pickupPoint: "Balíkovna na poště - OC Šantovka",
+          status: "pending",
+          pin: "",
+          stepIndex: 0,
+          deliveryDone: false
+        },
+        s6: {
+          id: "s6",
+          adminOrder: 6,
+          deliveryOrder: 3,
+          userOrder: 6,
+          name: "Alza: Jeden napájecí kabel",
+          customerName: "Stanislav Rusovský",
+          phone: "739967004",
+          pickupPoint: "PPL Vinotéka Vinofol - OC Šantovka",
+          status: "pending",
+          pin: "",
+          stepIndex: 0,
+          deliveryDone: false
+        }
+      }
+    };
+
+    // Delivery steps per shipment ID
+    const DELIVERY_STEPS_BY_ID = {
+      s2: [
+        { btn: "Vyzvednuto", dbText: "Svezeno" },
+        { btn: "Dorazila do centra třídění, Olomouc 17. listopadu", dbText: "Na cestě" },
+        { btn: "Odeslána ze skladu Olomouc 17. listopadu", dbText: "Zásilku převážíme" },
+        { btn: "Dorazila do expedičního depa OC Šantovka", dbText: "Právě jsme ji přijali: Hala DC6 Olomouc, Envelopa Hub" },
+        { btn: "V třídícím centru: 4p Cine", dbText: "V třídícím centru" },
+        { btn: "Příprava na odeslání: 4p Cine", dbText: "Příprava k odeslání" },
+        { btn: "Opustila 4p Cine", dbText: "Odesláno z třídícího centra. Naloženo kurýrem." }
+      ],
+      default: [
+        { btn: "Vyzvednuto", dbText: "Svezeno" }
+      ]
+    };
+
+    function getStepsForShipment(id) {
+      return DELIVERY_STEPS_BY_ID[id] || DELIVERY_STEPS_BY_ID.default;
+    }
+
+    // SVG Icons
+    const ICONS = {
+      pencil: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      xCircle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`,
+      checkCircle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      user: `<svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      phone: `<svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      pin: `<svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      warn: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`,
+      lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      truck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`,
+      chevron: `<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+      key: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>`,
+      clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+    };
+
+    // State
+    let dbState = null;
+    let currentEditingId = null;
+    const expandedCards = new Set();
+
+    // DOM refs
+    const appEl = document.getElementById("app");
+    const loadingEl = document.getElementById("loadingScreen");
+    const editViewEl = document.getElementById("editView");
+    const editNameEl = document.getElementById("editName");
+    const editCustomerEl = document.getElementById("editCustomer");
+    const editPhoneEl = document.getElementById("editPhone");
+    const editPickupEl = document.getElementById("editPickup");
+    const editErrorEl = document.getElementById("editError");
+    const editCancelBtn = document.getElementById("editCancelBtn");
+    const editSaveBtn = document.getElementById("editSaveBtn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalDialog = document.getElementById("modalDialog");
+    const toastEl = document.getElementById("toast");
+
+    // Utilities
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function getHistoryArray(shipment) {
+      if (!shipment || !shipment.history) return [];
+      const arr = Array.isArray(shipment.history)
+        ? shipment.history.filter(Boolean)
+        : Object.values(shipment.history).filter(Boolean);
+      return arr.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+    }
+
+    // Modal System
+    function openModal(html, setupFn) {
+      modalDialog.innerHTML = html;
+      modalBackdrop.classList.add("open");
+      document.body.classList.add("modal-open");
+      if (setupFn) setupFn(modalDialog);
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function showConfirmModal(question, onConfirm) {
+      openModal(`
+        <div class="modal-icon info">${ICONS.checkCircle}</div>
+        <h3 class="modal-title">${escapeHtml(question)}</h3>
+        <div class="modal-buttons row-two" style="margin-top: 18px;">
+          <button id="mCancel" type="button" class="ios-btn btn-neutral">Zrušit</button>
+          <button id="mConfirm" type="button" class="ios-btn btn-blue">Potvrdit</button>
+        </div>
+      `, (el) => {
+        el.querySelector("#mCancel").addEventListener("click", closeModal);
+        el.querySelector("#mConfirm").addEventListener("click", () => {
+          closeModal();
+          onConfirm();
+        });
+      });
+    }
+
+    function showInfoAlert(message) {
+      openModal(`
+        <div class="modal-icon warn">${ICONS.warn}</div>
+        <p class="modal-text" style="margin-top: 4px; color: var(--text-primary); font-weight: 600;">${escapeHtml(message)}</p>
+        <div class="modal-buttons">
+          <button id="mOk" type="button" class="ios-btn btn-blue">Rozumím</button>
+        </div>
+      `, (el) => {
+        el.querySelector("#mOk").addEventListener("click", closeModal);
+      });
+    }
+
+    // Edit View Flow
+    function openEditView(id) {
+      const s = dbState?.shipments?.[id];
+      if (!s) return;
+      currentEditingId = id;
+      editNameEl.value = s.name ?? "";
+      editCustomerEl.value = s.customerName ?? "";
+      editPhoneEl.value = s.phone ?? "";
+      editPickupEl.value = s.pickupPoint ?? "";
+      editErrorEl.classList.remove("visible");
+      editViewEl.classList.add("active");
+      editViewEl.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeEditView() {
+      currentEditingId = null;
+      editViewEl.classList.remove("active");
+      editViewEl.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    editCancelBtn.addEventListener("click", () => {
+      openModal(`
+        <div class="modal-icon warn">${ICONS.warn}</div>
+        <p class="modal-text" style="color: var(--text-primary); font-weight: 600;">
+          Změny budou zahozeny a zachovají se původní data! Pokračovat nebo se vrátit k úpravám s možností uložení?
+        </p>
+        <div class="modal-buttons">
+          <button id="mDiscard" type="button" class="ios-btn btn-red">Zahodit změny</button>
+          <button id="mBack" type="button" class="ios-btn btn-neutral">Vrátit se k úpravám</button>
+        </div>
+      `, (el) => {
+        el.querySelector("#mDiscard").addEventListener("click", () => {
+          closeModal();
+          closeEditView();
+        });
+        el.querySelector("#mBack").addEventListener("click", () => {
+          closeModal();
+          document.body.classList.add("modal-open");
+        });
+      });
+    });
+
+    editSaveBtn.addEventListener("click", async () => {
+      if (!currentEditingId) return;
+      const name = editNameEl.value.trim();
+      const customerName = editCustomerEl.value.trim();
+      const phone = editPhoneEl.value.trim();
+      const pickupPoint = editPickupEl.value.trim();
+
+      if (!name || !customerName || !phone || !pickupPoint) {
+        editErrorEl.classList.add("visible");
+        return;
+      }
+
+      editErrorEl.classList.remove("visible");
+      const id = currentEditingId;
+      try {
+        await update(ref(db, `shipments/${id}`), {
+          name,
+          customerName,
+          phone,
+          pickupPoint
+        });
+        closeEditView();
+        showToast("Změny byly uloženy");
+      } catch (err) {
+        console.error(err);
+        showToast("Chyba při ukládání do databáze");
+      }
+    });
+
+    [editNameEl, editCustomerEl, editPhoneEl, editPickupEl].forEach(inp => {
+      inp.addEventListener("input", () => editErrorEl.classList.remove("visible"));
+    });
+
+    // Cancel Shipment Modal
+    function openCancelShipmentModal(id) {
+      openModal(`
+        <div class="modal-icon danger">${ICONS.warn}</div>
+        <p class="modal-text" style="color: var(--text-primary); font-weight: 600;">
+          Opravdu to chcete udělat? Stornování zásilky se doporučuje pouze když dopravce zásilku nedodá.
+        </p>
+        <div class="modal-buttons">
+          <button id="mDoCancel" type="button" class="ios-btn btn-red">Opravdu Stornovat</button>
+          <button id="mNoCancel" type="button" class="ios-btn btn-neutral">NEstornovat</button>
+        </div>
+      `, (el) => {
+        el.querySelector("#mNoCancel").addEventListener("click", closeModal);
+        el.querySelector("#mDoCancel").addEventListener("click", async () => {
+          closeModal();
+          try {
+            await update(ref(db, `shipments/${id}`), {
+              status: "cancelled",
+              pin: "",
+              cancelledAt: Date.now()
+            });
+            showToast("Zásilka byla stornována");
+          } catch (err) {
+            console.error(err);
+            showToast("Chyba při stornování");
+          }
+        });
+      });
+    }
+
+    // Ready (PIN) Modal
+    function openReadyModal(id) {
+      openModal(`
+        <div class="modal-icon success">${ICONS.key}</div>
+        <h3 class="modal-title">Vložte PIN pro vyzvednutí:</h3>
+        <div class="modal-input-wrap" style="margin-top: 14px;">
+          <input id="pinInput" class="ios-input" type="text" placeholder="Zadejte PIN / kód…" autocomplete="off" style="text-align:center; font-size:1.15rem; font-weight:700;" />
+        </div>
+        <div class="modal-buttons">
+          <button id="mPinConfirm" type="button" class="ios-btn btn-green" style="display:none;">Potvrdit</button>
+          <button id="mPinCancel" type="button" class="ios-btn btn-neutral">Zrušit</button>
+        </div>
+      `, (el) => {
+        const pinInput = el.querySelector("#pinInput");
+        const confirmBtn = el.querySelector("#mPinConfirm");
+        const cancelBtn = el.querySelector("#mPinCancel");
+
+        setTimeout(() => pinInput.focus(), 60);
+
+        pinInput.addEventListener("input", () => {
+          if (pinInput.value.length > 0) {
+            confirmBtn.style.display = "inline-flex";
+          } else {
+            confirmBtn.style.display = "none";
+          }
+        });
+
+        cancelBtn.addEventListener("click", closeModal);
+
+        confirmBtn.addEventListener("click", async () => {
+          const pinVal = pinInput.value;
+          if (pinVal.length === 0) return;
+          closeModal();
+          try {
+            await update(ref(db, `shipments/${id}`), {
+              status: "ready",
+              pin: pinVal,
+              readyAt: Date.now()
+            });
+            showToast("Zásilka označena jako připravená");
+          } catch (err) {
+            console.error(err);
+            showToast("Chyba při ukládání PINu");
+          }
+        });
+      });
+    }
+
+    // Close Route Verification
+    function handleCloseRoute() {
+      const shipments = Object.values(dbState?.shipments || {});
+      const hasPending = shipments.some(s => !s.status || s.status === "pending");
+
+      if (hasPending) {
+        showInfoAlert("Logistickou trasu nelze uzavřít, pokud jsou některé zásilky na cestě od dodavatele. Všechny zásilky musí být připraveny nebo stornovány");
+        return;
+      }
+
+      const now = new Date();
+      const isDec22_2026 =
+        now.getFullYear() === 2026 &&
+        now.getMonth() === 11 &&
+        now.getDate() === 22;
+
+      if (!isDec22_2026) {
+        showInfoAlert("Logistickou trasu nelze uzavřít předčasně. Logistická trasa pro den: 22.12.2026");
+        return;
+      }
+
+      update(ref(db, "meta"), {
+        routeClosed: true,
+        routeClosedAt: Date.now()
+      }).then(() => {
+        showToast("Logistická trasa byla uzavřena");
+      }).catch(err => {
+        console.error(err);
+        showToast("Chyba při uzavírání trasy");
+      });
+    }
+
+    // Delivery Mode Actions
+    function handleCourierDeparted() {
+      showConfirmModal("Potvrdit?", async () => {
+        const ts = Date.now();
+        try {
+          await update(ref(db, "meta"), {
+            courierDeparted: true,
+            courierDepartedAt: ts
+          });
+          showToast("Odjezd kurýra z Čertoryje uložen");
+        } catch (err) {
+          console.error(err);
+          showToast("Chyba při zápisu do databáze");
+        }
+      });
+    }
+
+    function handleNextDeliveryStep(id) {
+      const shipment = dbState?.shipments?.[id];
+      if (!shipment) return;
+      const steps = getStepsForShipment(id);
+      const currentIdx = shipment.stepIndex || 0;
+      const step = steps[currentIdx];
+      if (!step) return;
+
+      showConfirmModal("Potvrdit?", async () => {
+        const ts = Date.now();
+        const nextIdx = currentIdx + 1;
+        const isDone = nextIdx >= steps.length;
+        const histKey = `step_${String(currentIdx).padStart(2, "0")}_${ts}`;
+
+        const updates = {};
+        updates[`shipments/${id}/stepIndex`] = nextIdx;
+        updates[`shipments/${id}/deliveryDone`] = isDone;
+        updates[`shipments/${id}/history/${histKey}`] = {
+          text: step.dbText,
+          timestamp: ts
+        };
+
+        try {
+          if (isDone) {
+            expandedCards.delete(id);
+          }
+          await update(rootRef, updates);
+          showToast(`Uloženo: ${step.dbText}`);
+        } catch (err) {
+          console.error(err);
+          showToast("Chyba při ukládání stavu");
+        }
+      });
+    }
+
+    function handleFinalDispatch() {
+      showConfirmModal("Potvrdit?", () => {
+        openModal(`
+          <div class="modal-icon info">${ICONS.truck}</div>
+          <h3 class="modal-title">Zvolte typ svozu:</h3>
+          <div class="modal-buttons" style="margin-top: 16px;">
+            <button data-code="IDSOK: kumulativní doručení - linka 500" type="button" class="ios-btn btn-blue">IDSOK: spoj 500</button>
+            <button data-code="7M6 1484" type="button" class="ios-btn btn-indigo">Dacia Duster</button>
+            <button data-code="7M9 7017" type="button" class="ios-btn btn-dark">Hyundai i30</button>
+          </div>
+        `, (el) => {
+          el.querySelectorAll("button[data-code]").forEach(btn => {
+            btn.addEventListener("click", async () => {
+              const code = btn.getAttribute("data-code");
+              const finalMsg = `Kurýr je na cestě k Vám! Svoz: ${code}`;
+              const ts = Date.now();
+              closeModal();
+
+              const updates = {};
+              updates["meta/deliveryDispatched"] = true;
+              updates["meta/deliveryDispatchedAt"] = ts;
+              updates["meta/deliveryMethodText"] = finalMsg;
+
+              const shipments = Object.values(dbState?.shipments || {});
+              shipments.forEach(s => {
+                if (s.status === "ready") {
+                  updates[`shipments/${s.id}/history/dispatch_${ts}`] = {
+                    text: finalMsg,
+                    timestamp: ts
+                  };
+                }
+              });
+
+              try {
+                await update(rootRef, updates);
+                showToast("Předáno k doručení!");
+              } catch (err) {
+                console.error(err);
+                showToast("Chyba při ukládání svozu");
+              }
+            });
+          });
+        });
+      });
+    }
+
+    // Rendering: Open Route Admin Mode
+    function renderOpenRouteMode() {
+      const shipments = Object.values(dbState?.shipments || {})
+        .sort((a, b) => (a.adminOrder || 0) - (b.adminOrder || 0));
+
+      const readyCount = shipments.filter(s => s.status === "ready").length;
+      const cancelledCount = shipments.filter(s => s.status === "cancelled").length;
+
+      const cardsHtml = shipments.map(s => {
+        const st = s.status || "pending";
+        let cardClass = "status-pending";
+        let stripClass = "blue";
+        let stripIcon = ICONS.clock;
+        let stripText = "Čeká na dodání od dodavatele";
+
+        if (st === "cancelled") {
+          cardClass = "status-cancelled";
+          stripClass = "red";
+          stripIcon = ICONS.xCircle;
+          stripText = "Storno";
+        } else if (st === "ready") {
+          cardClass = "status-ready";
+          stripClass = "green";
+          stripIcon = ICONS.checkCircle;
+          stripText = `Připraveno | PIN: ${s.pin || ""}`;
+        }
+
+        return `
+          <article class="shipment-card ${cardClass}">
+            <div class="status-strip ${stripClass}">
+              <span style="display:inline-flex; width:17px; height:17px; flex-shrink:0;">${stripIcon}</span>
+              <span>${escapeHtml(stripText)}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="shipment-name">${escapeHtml(s.name)}</h3>
+              <div class="info-grid">
+                <div class="info-row">
+                  ${ICONS.user}
+                  <div class="info-content">
+                    <span class="info-label">Jméno</span>
+                    <span class="info-value">${escapeHtml(s.customerName)}</span>
+                  </div>
+                </div>
+                <div class="info-row">
+                  ${ICONS.phone}
+                  <div class="info-content">
+                    <span class="info-label">Telefon</span>
+                    <span class="info-value">${escapeHtml(s.phone)}</span>
+                  </div>
+                </div>
+                <div class="info-row">
+                  ${ICONS.pin}
+                  <div class="info-content">
+                    <span class="info-label">Výdejní místo</span>
+                    <span class="info-value">${escapeHtml(s.pickupPoint)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="ios-btn btn-blue" data-action="edit" data-id="${escapeHtml(s.id)}">
+                  ${ICONS.pencil}<span>Upravit</span>
+                </button>
+                <button type="button" class="ios-btn btn-red" data-action="cancel" data-id="${escapeHtml(s.id)}">
+                  ${ICONS.xCircle}<span>Stornovat</span>
+                </button>
+                <button type="button" class="ios-btn btn-green" data-action="ready" data-id="${escapeHtml(s.id)}">
+                  ${ICONS.checkCircle}<span>Připraveno</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      appEl.innerHTML = `
+        <header class="hero-header">
+          <div class="hero-top">
+            <h1 class="hero-title">Svoz 22.12.2026</h1>
+            <span class="live-pill"><span class="live-dot"></span>Live DB</span>
+          </div>
+          <p class="hero-subtitle">Otevřena logistická trasa</p>
+        </header>
+
+        <div class="section-divider">
+          <h2 class="section-title">Přehled zásilek:</h2>
+          <span class="section-count">Vyřízeno ${readyCount + cancelledCount} / ${shipments.length}</span>
+        </div>
+
+        <section class="cards-stack">
+          ${cardsHtml}
+        </section>
+
+        <div class="footer-action-wrap">
+          <button id="closeRouteBtn" type="button" class="ios-btn btn-dark btn-full">
+            ${ICONS.lock}<span>Uzavřít logistickou trasu</span>
+          </button>
+        </div>
+      `;
+
+      appEl.querySelectorAll("button[data-action]").forEach(btn => {
+        const id = btn.getAttribute("data-id");
+        const action = btn.getAttribute("data-action");
+        btn.addEventListener("click", () => {
+          if (action === "edit") openEditView(id);
+          if (action === "cancel") openCancelShipmentModal(id);
+          if (action === "ready") openReadyModal(id);
+        });
+      });
+
+      document.getElementById("closeRouteBtn").addEventListener("click", handleCloseRoute);
+    }
+
+    // Rendering: Delivery Mode (Route Closed)
+    function renderDeliveryMode() {
+      const meta = dbState?.meta || {};
+      const activeShipments = Object.values(dbState?.shipments || {})
+        .filter(s => s.status === "ready")
+        .sort((a, b) => (a.deliveryOrder || 0) - (b.deliveryOrder || 0));
+
+      const allShipmentsDone = activeShipments.length > 0 && activeShipments.every(s => {
+        const steps = getStepsForShipment(s.id);
+        return s.deliveryDone || (s.stepIndex || 0) >= steps.length;
+      });
+
+      const courierHtml = meta.courierDeparted
+        ? `
+          <div class="courier-banner-wrap">
+            <div class="courier-departed-card">
+              <div class="check-circle">${ICONS.check}</div>
+              <div>
+                <div class="courier-departed-title">Kurýr vyrazil na cestu z Čertoryje</div>
+                <div class="courier-departed-time">Zaznamenáno: ${escapeHtml(formatDateTime(meta.courierDepartedAt))}</div>
+              </div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="courier-banner-wrap">
+            <button id="courierDepartBtn" type="button" class="ios-btn btn-indigo btn-full">
+              ${ICONS.truck}<span>Kurýr vyrazil na cestu z Čertoryje</span>
+            </button>
+          </div>
+        `;
+
+      const cardsHtml = activeShipments.map(s => {
+        const steps = getStepsForShipment(s.id);
+        const stepIdx = s.stepIndex || 0;
+        const isDone = s.deliveryDone || stepIdx >= steps.length;
+        const nextStep = steps[stepIdx];
+        const hist = getHistoryArray(s);
+
+        const histPills = hist.length
+          ? `<div class="step-progress-mini">${hist.map(h => `<span class="step-pill">✓ ${escapeHtml(h.text)} (${escapeHtml(formatDateTime(h.timestamp).split(", ")[1] || "")})</span>`).join("")}</div>`
+          : "";
+
+        const detailsBlock = `
+          <div class="pin-hero" data-copy-pin="${escapeHtml(s.pin)}" title="Kliknutím zkopírujete PIN">
+            <div>
+              <div class="pin-hero-label">PIN pro vyzvednutí</div>
+              <div class="pin-hero-value">${escapeHtml(s.pin)}</div>
+            </div>
+            <span class="pin-copy-hint">Kopírovat</span>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-row">
+              ${ICONS.user}
+              <div class="info-content">
+                <span class="info-label">Jméno</span>
+                <span class="info-value">${escapeHtml(s.customerName)}</span>
+              </div>
+            </div>
+            <div class="info-row">
+              ${ICONS.phone}
+              <div class="info-content">
+                <span class="info-label">Telefon</span>
+                <span class="info-value">${escapeHtml(s.phone)}</span>
+              </div>
+            </div>
+            <div class="info-row">
+              ${ICONS.pin}
+              <div class="info-content">
+                <span class="info-label">Výdejní místo</span>
+                <span class="info-value">${escapeHtml(s.pickupPoint)}</span>
+              </div>
+            </div>
+          </div>
+          ${histPills}
+        `;
+
+        if (isDone) {
+          const isExpanded = expandedCards.has(s.id);
+          return `
+            <article class="shipment-card delivery-completed ${isExpanded ? "is-expanded" : ""}" data-accordion-card="${escapeHtml(s.id)}">
+              <button type="button" class="accordion-header" data-toggle-accordion="${escapeHtml(s.id)}">
+                <div class="accordion-left">
+                  <span class="check-circle">${ICONS.check}</span>
+                  <span class="accordion-title">${escapeHtml(s.name)}</span>
+                </div>
+                ${ICONS.chevron}
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="accordion-content-pad">
+                    ${detailsBlock}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="shipment-card">
+            <div class="card-body">
+              <h3 class="shipment-name">${escapeHtml(s.name)}</h3>
+              ${detailsBlock}
+              <button type="button" class="ios-btn btn-blue btn-full" data-next-step="${escapeHtml(s.id)}">
+                ${escapeHtml(nextStep.btn)}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      let bottomHtml = "";
+      if (meta.deliveryDispatched) {
+        bottomHtml = `
+          <div class="done-banner">
+            <div class="done-banner-title">
+              <span style="display:inline-flex; width:28px; height:28px;">${ICONS.checkCircle}</span>
+              <span>Vyřízeno</span>
+            </div>
+            <div class="done-banner-sub">${escapeHtml(meta.deliveryMethodText || "")}</div>
+          </div>
+        `;
+      } else if (allShipmentsDone) {
+        bottomHtml = `
+          <div class="footer-action-wrap">
+            <button id="finalDispatchBtn" type="button" class="ios-btn btn-green btn-full">
+              ${ICONS.truck}<span>Už se to veze - předáno k doručení</span>
+            </button>
+          </div>
+        `;
+      }
+
+      appEl.innerHTML = `
+        <header class="hero-header">
+          <div class="hero-top">
+            <h1 class="hero-title">Svoz 22.12.2026</h1>
+            <span class="live-pill"><span class="live-dot"></span>Doručování</span>
+          </div>
+          <p class="hero-subtitle delivery-mode-sub">Doručovací režim • ${activeShipments.length} aktivních zásilek</p>
+        </header>
+
+        ${courierHtml}
+
+        <section class="cards-stack">
+          ${cardsHtml || `<div class="hero-header" style="text-align:center; color:var(--text-secondary);">Žádné připravené zásilky k doručení.</div>`}
+        </section>
+
+        ${bottomHtml}
+      `;
+
+      const departBtn = document.getElementById("courierDepartBtn");
+      if (departBtn) departBtn.addEventListener("click", handleCourierDeparted);
+
+      appEl.querySelectorAll("button[data-next-step]").forEach(btn => {
+        btn.addEventListener("click", () => handleNextDeliveryStep(btn.getAttribute("data-next-step")));
+      });
+
+      appEl.querySelectorAll("button[data-toggle-accordion]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-toggle-accordion");
+          const card = appEl.querySelector(`article[data-accordion-card="${id}"]`);
+          if (expandedCards.has(id)) {
+            expandedCards.delete(id);
+            card?.classList.remove("is-expanded");
+          } else {
+            expandedCards.add(id);
+            card?.classList.add("is-expanded");
+          }
+        });
+      });
+
+      appEl.querySelectorAll("[data-copy-pin]").forEach(box => {
+        box.addEventListener("click", () => {
+          const pin = box.getAttribute("data-copy-pin");
+          if (navigator.clipboard && pin) {
+            navigator.clipboard.writeText(pin).then(() => showToast(`PIN ${pin} zkopírován`));
+          }
+        });
+      });
+
+      const finalBtn = document.getElementById("finalDispatchBtn");
+      if (finalBtn) finalBtn.addEventListener("click", handleFinalDispatch);
+    }
+
+    function render() {
+      if (!dbState) return;
+      appEl.style.display = "block";
+      loadingEl.classList.add("hidden");
+
+      if (dbState.meta && dbState.meta.routeClosed) {
+        renderDeliveryMode();
+      } else {
+        renderOpenRouteMode();
+      }
+    }
+
+    // Boot: Seed ONLY if DB is completely empty, then attach realtime listener
+    async function init() {
+      try {
+        const snap = await get(rootRef);
+        if (!snap.exists()) {
+          await set(rootRef, INITIAL_DATABASE);
+        }
+      } catch (err) {
+        console.error("Chyba při inicializaci databáze:", err);
+        showToast("Nepodařilo se připojit k databázi");
+      }
+
+      onValue(rootRef, (snapshot) => {
+        dbState = snapshot.val() || INITIAL_DATABASE;
+        render();
+      }, (err) => {
+        console.error("Chyba čtení z Firebase:", err);
+        loadingEl.innerHTML = `<div style="padding:20px; text-align:center; color:#FF3B30; font-weight:700;">Chyba připojení k Firebase Realtime Database.</div>`;
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
